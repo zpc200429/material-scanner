@@ -1,8 +1,8 @@
 "use strict";
 
 const cachePrefix = "material-scanner-";
-const cacheName = cachePrefix + "github-1.2.3-desktop";
-const assets = ["index.html", "style.css", "scan.js", "app.js", "install.js", "app.webmanifest", "icon.svg"];
+const cacheName = cachePrefix + "github-1.2.4-effects";
+const assets = ["index.html", "style.css", "effects.css", "scan.js", "app.js", "effects.js", "install.js", "app.webmanifest", "icon.svg"];
 const urls = assets.map((asset) => new URL(asset, self.registration.scope).href);
 const home = urls[0];
 
