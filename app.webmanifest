@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "材料扫描器",
+  "short_name": "材料扫描器",
+  "lang": "zh-CN",
+  "description": "拍照、整理页面并按要求导出 PDF。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d8ecff",
+  "theme_color": "#bfe3ff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
