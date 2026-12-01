@@ -40,6 +40,7 @@
     <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#57b0ff"/><ellipse cx="12" cy="14" rx="11" ry="3.6" fill="none" stroke="#ffd95e" stroke-width="2" transform="rotate(-14 12 14)"/><circle cx="9.5" cy="9.5" r="2" fill="#ffffffaa"/></svg></span>材料扫描器</div>
     <div class="crumb" aria-hidden="true">我的材料 <span>/</span> <strong>全部文件</strong></div>
     <div class="topbar-tags" aria-hidden="true"><span class="tag-local">本地模式</span><span class="tag-safe">隐私优先</span></div>
+    <button id="mobile-download" class="mobile-btn" aria-label="扫码下载手机版" title="扫码下载手机版"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>扫码下载手机版</span></button>
     <button id="notify" class="icon-btn" aria-label="查看提示" title="查看提示">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -180,6 +181,20 @@
   <div class="dialog-head"><div><h2 id="preview-title">导出预览</h2><p id="preview-meta"></p></div><button id="close-preview" class="btn-icon" aria-label="关闭">关闭</button></div>
   <div id="pdf-preview-stage" class="preview-stage"><img id="preview-image" alt="压缩后的 PDF 页面"></div>
   <div class="dialog-actions preview-actions"><button id="prev" class="btn">上一页</button><button id="next" class="btn">下一页</button><button id="preview-save" class="btn btn-primary">保存 PDF</button></div>
+</dialog>
+<dialog id="mobile-dialog" aria-labelledby="mobile-title">
+  <div class="dialog-head"><div><h2 id="mobile-title">下载手机版</h2><p>用手机相机扫描二维码，即可下载安卓安装包。</p></div><button id="close-mobile" class="btn-icon" aria-label="关闭">关闭</button></div>
+  <div class="qr-wrap">
+    <img src="qr-download.svg" alt="手机版下载二维码" width="220" height="220">
+    <div class="qr-side">
+      <strong>材料扫描器 · 安卓版</strong>
+      <span>拍照整理 → 导出 PDF</span>
+      <span>全程本地 · 不上传文件</span>
+      <span class="ver">v1.2.2 · 54 KB</span>
+    </div>
+  </div>
+  <p class="qr-tip">扫完点「下载并安装 APK」；安装时若提示「未知来源」，允许本浏览器安装即可。</p>
+  <div class="dialog-actions"><a class="btn" href="download-apk.html">在手机上打开下载页</a><button id="mobile-done" class="btn btn-primary">知道了</button></div>
 </dialog>
 <noscript>请启用 JavaScript 后使用材料扫描器。</noscript>
 <script src="scan.js" defer></script>
