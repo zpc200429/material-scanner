@@ -1,167 +1,189 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="theme-color" content="#bfe3ff">
-    <meta name="description" content="拍照或导入纸质材料，整理页面并按要求导出 PDF。">
-    <title>材料扫描器</title>
-  <link rel="manifest" href="app.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="style.css">
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#bfe3ff">
+<meta name="description" content="拍照或导入纸质材料，整理页面并按要求导出 PDF。">
+<title>材料扫描器</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
 <body id="top">
 <div class="app">
+
+  <!-- 桌面端左侧导航（百度网盘式分类栏） -->
+  <aside class="sidebar" aria-label="侧边导航">
+    <div class="side-brand">
+      <span class="side-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#4e6ef2"/><ellipse cx="12" cy="14.5" rx="11" ry="3.6" fill="none" stroke="#ffd25e" stroke-width="2" transform="rotate(-14 12 14.5)"/><circle cx="9.4" cy="9.4" r="2" fill="#fff"/></svg></span>
+      <div class="side-brand-text"><strong>材料扫描器</strong><small>SCAN PLANET</small></div>
+    </div>
+    <div class="side-search" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>本地文件 · 不上传云端</span>
+    </div>
+    <nav class="side-nav">
+      <a href="#top" class="side-link active"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4v-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a>
+      <a href="#pages-panel" class="side-link"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>材料清单</span></a>
+      <a href="#export-panel" class="side-link"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>导出设置</span></a>
+      <a href="#about" class="side-link"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.8 7-9V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>隐私说明</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="side-status"><i></i>本地处理 · 文件不上传</div>
+      <small>SCAN PLANET · v1.2.2</small>
+    </div>
+  </aside>
+
   <header class="topbar">
-      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#57b0ff"/><ellipse cx="12" cy="14" rx="11" ry="3.6" fill="none" stroke="#ffd95e" stroke-width="2" transform="rotate(-14 12 14)"/><circle cx="9.5" cy="9.5" r="2" fill="#ffffffaa"/></svg>svg></span>span>材料扫描器</div>div>
-      <button id="notify" class="icon-btn" aria-label="查看提示" title="查看提示">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>svg>
-      </button>button>
-  </header>header>
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#57b0ff"/><ellipse cx="12" cy="14" rx="11" ry="3.6" fill="none" stroke="#ffd95e" stroke-width="2" transform="rotate(-14 12 14)"/><circle cx="9.5" cy="9.5" r="2" fill="#ffffffaa"/></svg></span>材料扫描器</div>
+    <div class="crumb" aria-hidden="true">我的材料 <span>/</span> <strong>全部文件</strong></div>
+    <div class="topbar-tags" aria-hidden="true"><span class="tag-local">本地模式</span><span class="tag-safe">隐私优先</span></div>
+    <button id="notify" class="icon-btn" aria-label="查看提示" title="查看提示">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
 
   <main>
-        <section class="hero" aria-label="扫描星舱">
-                <div class="hero-card">
-                          <span class="hero-badge">✦ SCAN PLANET · 材料急救星舱 · v1.2.2</span>span>
-                          <div class="hero-body">
-                                      <div class="hero-info">
-                                                    <h1>整理星系</h1>
-                                                  <p>拍下纸张自动找边，<br>整理成一份 PDF 发射出去。</p>
-                                                  <div class="hero-meta">
-                                                                <span class="orbit-dots" aria-hidden="true"><i></i><i></i><i></i></span>span>
-                                                                <strong><span id="hero-count">0</span>span> 页</strong>&nbsp;准备就绪
-                                                  </div>div>
-                                                  <button id="camera" class="hero-cta">去扫描 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>svg></button>button>
-                                      </div>div>
-                                    <div class="hero-art" aria-hidden="true">
-                                                <svg viewBox="0 0 210 190">
-                                                              <defs>
-                                                                                <radialGradient id="pG" cx="38%" cy="30%" r="75%">
-                                                                                                    <stop offset="0%" stop-color="#e3f4ff"/><stop offset="55%" stop-color="#9fd0f7"/><stop offset="100%" stop-color="#5f9cd8"/>
-                                                                                </radialGradient>radialGradient>
-                                                                                <linearGradient id="sG" x1="0" y1="0" x2="1" y2="1">
-                                                                                                    <stop offset="0%" stop-color="#ffe98a"/><stop offset="100%" stop-color="#ffc93d"/>
-                                                                                </linearGradient>linearGradient>
-                                                              </defs>
-                                                                <circle cx="105" cy="92" r="56" fill="url(#pG)"/>
-                                                                <ellipse cx="86" cy="66" rx="17" ry="10" fill="#ffffffb3" transform="rotate(-22 86 66)"/>
-                                                                <rect x="53" y="74" width="104" height="17" rx="8.5" fill="#2c5d8f"/>
-                                                                <circle cx="83" cy="82" r="15.5" fill="#fff" stroke="#2c5d8f" stroke-width="4"/>
-                                                                <circle cx="124" cy="82" r="15.5" fill="#fff" stroke="#2c5d8f" stroke-width="4"/>
-                                                                <circle cx="85" cy="84" r="6.5" fill="#57b0ff"/><circle cx="122" cy="84" r="6.5" fill="#57b0ff"/>
-                                                                <circle cx="87.5" cy="81.5" r="2" fill="#fff"/><circle cx="124.5" cy="81.5" r="2" fill="#fff"/>
-                                                                <path d="M92 106 q13 11 26 0" stroke="#2c5d8f" stroke-width="4" fill="none" stroke-linecap="round"/>
-                                                                <path d="M96 128 l7 15 16 6 -16 6 -7 15 -7 -15 -16 -6 16 -6 Z" fill="url(#sG)" stroke="#e8a71f" stroke-width="2" stroke-linejoin="round"/>
-                                                                <path d="M28 34 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 Z" fill="#ffd95e"/>
-                                                                <path d="M178 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#bfe3ff"/>
-                                                </svg>svg>
-                                    </div>div>
-                          </div>div>
-                </div>div>
-                <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>div>
-        </section>section>
+    <section class="hero" aria-label="扫描星舱">
+      <div class="hero-card">
+        <span class="hero-badge">✦ SCAN PLANET · 材料急救星舱 · v1.2.2</span>
+        <div class="hero-body">
+          <div class="hero-info">
+            <h1>整理星系</h1>
+            <p>拍下纸张自动找边，<br>整理成一份 PDF 发射出去。</p>
+            <div class="hero-meta">
+              <span class="orbit-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <strong><span id="hero-count">0</span> 页</strong>&nbsp;准备就绪
+            </div>
+            <button id="camera" class="hero-cta">去扫描 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 210 190">
+              <defs>
+                <radialGradient id="pG" cx="38%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#e3f4ff"/><stop offset="55%" stop-color="#9fd0f7"/><stop offset="100%" stop-color="#5f9cd8"/>
+                </radialGradient>
+                <linearGradient id="sG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffe98a"/><stop offset="100%" stop-color="#ffc93d"/>
+                </linearGradient>
+              </defs>
+              <circle cx="105" cy="92" r="56" fill="url(#pG)"/>
+              <ellipse cx="86" cy="66" rx="17" ry="10" fill="#ffffffb3" transform="rotate(-22 86 66)"/>
+              <rect x="53" y="74" width="104" height="17" rx="8.5" fill="#2c5d8f"/>
+              <circle cx="83" cy="82" r="15.5" fill="#fff" stroke="#2c5d8f" stroke-width="4"/>
+              <circle cx="124" cy="82" r="15.5" fill="#fff" stroke="#2c5d8f" stroke-width="4"/>
+              <circle cx="85" cy="84" r="6.5" fill="#57b0ff"/><circle cx="122" cy="84" r="6.5" fill="#57b0ff"/>
+              <circle cx="87.5" cy="81.5" r="2" fill="#fff"/><circle cx="124.5" cy="81.5" r="2" fill="#fff"/>
+              <path d="M92 106 q13 11 26 0" stroke="#2c5d8f" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M96 128 l7 15 16 6 -16 6 -7 15 -7 -15 -16 -6 16 -6 Z" fill="url(#sG)" stroke="#e8a71f" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M28 34 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 Z" fill="#ffd95e"/>
+              <path d="M178 30 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 Z" fill="#bfe3ff"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
 
-        <section class="quick-grid" aria-label="快捷功能">
-                <button id="choose" class="quick"><span class="q-icon qi-blue"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>svg></span>span><span>导入图片</span></button>button>
-              <button id="sample" class="quick"><span class="q-icon qi-violet"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7Z M19 14l.9 2.3 2.3.9-2.3.9L19 20.4l-.9-2.3-2.3-.9 2.3-.9Z" fill="currentColor"/></svg>svg></span><span>试用示例</span></button>button>
-              <a class="quick" href="#pages-panel"><span class="q-icon qi-orange"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>svg></span><span>材料页面</span></a>a>
-              <a class="quick" href="#export-panel"><span class="q-icon qi-green"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>svg></span><span>导出 PDF</span></a>a>
-        </section>section>
-  
-      <section class="rail" aria-label="推荐入口">
-            <a class="rail-card" href="#export-panel"><h3>发射准备</h3><p>按提交要求压缩大小</p><span class="rail-go">→</span></a>a>
-            <a class="rail-card" href="#pages-panel"><h3>航线整理</h3><p>裁边 · 旋转 · 排序</p><span class="rail-go">→</span></a>a>
-            <a class="rail-card" href="#about"><h3>隐私护盾</h3><p>全程本地 · 不上传</p><span class="rail-go">→</span></a>a>
-      </section>section>
-  
-      <section class="section" id="pages-panel" aria-labelledby="pages-title">
-            <div class="section-head"><h2 id="pages-title">材料清单</h2><span class="section-count" id="count">0 页</span></div>div>
-            <div class="list-card">
-                    <div id="drop" class="drop">
-                              <div class="paper-stack" aria-hidden="true"><div></div><div><i></i><b></b><b></b><b></b></div></div>
-                              <strong>拖入图片，或从上方导入</strong>
-                              <span>可一次导入多张 · 全部在本机处理</span>
-                    </div>
-                    <ol id="page-list" class="page-list" hidden></ol>ol>
-            </div>
-            <input id="files" type="file" accept="image/*" multiple hidden>
-            <input id="capture" type="file" accept="image/*" capture="environment" hidden>
-      </section>section>
-  
-      <section class="section settings" id="export-panel" aria-labelledby="settings-title">
-            <div class="section-head"><h2 id="settings-title">PDF 发射台</h2><span class="section-count">提交设置</span></div>
-            <div class="list-card form-card">
-                    <label for="filename">文件名</label>label>
-                    <div class="name-field"><input id="filename" value="扫描材料" maxlength="100"><span>.pdf</span></div>
-                    <label for="limit">文件大小上限</label>label>
-                    <select id="limit"><option value="0">不限，优先保留清晰度</option>option><option value="500">500 KB</option>option><option value="1000">1 MB</option>option><option value="2000" selected>2 MB</option>option><option value="5000">5 MB</option>option><option value="custom">自定义</option>option></select>select>
-                    <label id="custom-label" hidden>上限（KB） <input id="custom" type="number" min="1" max="100000" step="1" value="1500"></label>label>
-                    <label class="page-size-setting" for="uniform-size">
-                              <span>统一页面尺寸<span id="uniform-size-help">开启后可选择纸张大小，照片等比居中。</span></span>
-                              <input id="uniform-size" type="checkbox" role="switch" aria-describedby="uniform-size-help">
-                    </label>label>
-                    <div id="paper-settings" hidden>
-                              <label for="paper-size">你想统一成什么尺寸？</label>label>
-                              <select id="paper-size" required>
-                                          <option value="">请选择纸张尺寸</option>option>
-                                          <option value="210,297" data-name="A4">A4（210 × 297 mm）</option>option>
-                                          <option value="148,210" data-name="A5">A5（148 × 210 mm）</option>option>
-                                          <option value="297,420" data-name="A3">A3（297 × 420 mm）</option>option>
-                                          <option value="215.9,279.4" data-name="Letter">Letter（215.9 × 279.4 mm）</option>option>
-                                          <option value="custom">自定义尺寸</option>option>
-                              </select>select>
-                              <div id="paper-orientation-setting" hidden>
-                                          <label for="paper-orientation">纸张方向</label>label>
-                                          <select id="paper-orientation"><option value="portrait">竖版</option>option><option value="landscape">横版</option>option></select>select>
-                              </div>
-                              <div id="custom-paper" class="paper-dimensions" hidden>
-                                          <div><label for="paper-width">宽度（mm）</label>label><input id="paper-width" type="number" min="1" max="5080" step="any" inputmode="decimal" required></div>
-                                          <div><label for="paper-height">高度（mm）</label>label><input id="paper-height" type="number" min="1" max="5080" step="any" inputmode="decimal" required></div>
-                              </div>
-                    </div>
-                    <p class="hint">生成后可逐页预览，检查小字和印章是否清晰。</p>p>
-                    <div id="result" class="result" hidden>
-                              <p id="summary"></p>p>
-                              <div class="result-actions"><button id="preview">查看预览</button>button><button id="save" class="btn btn-primary">保存 PDF</button>button><button id="share" hidden>分享</button>button></div>
-                    </div>
-            </div>
-      </section>section>
-  
-      <p id="status" class="status" role="status" aria-live="polite"></p>p>
-      <div id="about" class="privacy-note">本地处理 · 文件不上传 · 隐私优先<div class="ver-chip">SCAN PLANET · 星球版 v1.2.2</div></div>
-  </main>main>
+    <section class="quick-grid" aria-label="快捷功能">
+      <button id="choose" class="quick"><span class="q-icon qi-blue"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>导入图片</span></button>
+      <button id="sample" class="quick"><span class="q-icon qi-violet"><svg viewBox="0 0 24 24"><path d="M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7Z M19 14l.9 2.3 2.3.9-2.3.9L19 20.4l-.9-2.3-2.3-.9 2.3-.9Z" fill="currentColor"/></svg></span><span>试用示例</span></button>
+      <a class="quick" href="#pages-panel"><span class="q-icon qi-orange"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span>材料页面</span></a>
+      <a class="quick" href="#export-panel"><span class="q-icon qi-green"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>导出 PDF</span></a>
+    </section>
+
+    <section class="rail" aria-label="推荐入口">
+      <a class="rail-card" href="#export-panel"><h3>发射准备</h3><p>按提交要求压缩大小</p><span class="rail-go">→</span></a>
+      <a class="rail-card" href="#pages-panel"><h3>航线整理</h3><p>裁边 · 旋转 · 排序</p><span class="rail-go">→</span></a>
+      <a class="rail-card" href="#about"><h3>隐私护盾</h3><p>全程本地 · 不上传</p><span class="rail-go">→</span></a>
+    </section>
+
+    <section class="section" id="pages-panel" aria-labelledby="pages-title">
+      <div class="section-head"><h2 id="pages-title">材料清单</h2><span class="section-count" id="count">0 页</span></div>
+      <div class="list-card">
+        <div id="drop" class="drop">
+          <div class="paper-stack" aria-hidden="true"><div></div><div><i></i><b></b><b></b><b></b></div></div>
+          <strong>拖入图片，或从上方导入</strong>
+          <span>可一次导入多张 · 全部在本机处理</span>
+        </div>
+        <div class="list-head" aria-hidden="true"><span>页面</span><span>文件名</span><span>操作</span></div>
+        <ol id="page-list" class="page-list" hidden></ol>
+      </div>
+      <input id="files" type="file" accept="image/*" multiple hidden>
+      <input id="capture" type="file" accept="image/*" capture="environment" hidden>
+    </section>
+
+    <section class="section settings" id="export-panel" aria-labelledby="settings-title">
+      <div class="section-head"><h2 id="settings-title">PDF 发射台</h2><span class="section-count">提交设置</span></div>
+      <div class="list-card form-card">
+        <label for="filename">文件名</label>
+        <div class="name-field"><input id="filename" value="扫描材料" maxlength="100"><span>.pdf</span></div>
+        <label for="limit">文件大小上限</label>
+        <select id="limit"><option value="0">不限，优先保留清晰度</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000" selected>2 MB</option><option value="5000">5 MB</option><option value="custom">自定义</option></select>
+        <label id="custom-label" hidden>上限（KB） <input id="custom" type="number" min="1" max="100000" step="1" value="1500"></label>
+        <label class="page-size-setting" for="uniform-size">
+          <span>统一页面尺寸<span id="uniform-size-help">开启后可选择纸张大小，照片等比居中。</span></span>
+          <input id="uniform-size" type="checkbox" role="switch" aria-describedby="uniform-size-help">
+        </label>
+        <div id="paper-settings" hidden>
+          <label for="paper-size">你想统一成什么尺寸？</label>
+          <select id="paper-size" required>
+            <option value="">请选择纸张尺寸</option>
+            <option value="210,297" data-name="A4">A4（210 × 297 mm）</option>
+            <option value="148,210" data-name="A5">A5（148 × 210 mm）</option>
+            <option value="297,420" data-name="A3">A3（297 × 420 mm）</option>
+            <option value="215.9,279.4" data-name="Letter">Letter（215.9 × 279.4 mm）</option>
+            <option value="custom">自定义尺寸</option>
+          </select>
+          <div id="paper-orientation-setting" hidden>
+            <label for="paper-orientation">纸张方向</label>
+            <select id="paper-orientation"><option value="portrait">竖版</option><option value="landscape">横版</option></select>
+          </div>
+          <div id="custom-paper" class="paper-dimensions" hidden>
+            <div><label for="paper-width">宽度（mm）</label><input id="paper-width" type="number" min="1" max="5080" step="any" inputmode="decimal" required></div>
+            <div><label for="paper-height">高度（mm）</label><input id="paper-height" type="number" min="1" max="5080" step="any" inputmode="decimal" required></div>
+          </div>
+        </div>
+        <p class="hint">生成后可逐页预览，检查小字和印章是否清晰。</p>
+        <div id="result" class="result" hidden>
+          <p id="summary"></p>
+          <div class="result-actions"><button id="preview">查看预览</button><button id="save" class="btn btn-primary">保存 PDF</button><button id="share" hidden>分享</button></div>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="about" class="privacy-note">本地处理 · 文件不上传 · 隐私优先<div class="ver-chip">SCAN PLANET · 星球版 v1.2.2</div></div>
+  </main>
 
   <nav class="tabbar" aria-label="主导航">
-      <a href="#top" class="tab active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4v-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>svg><span>首页</span></a>a>
-      <a href="#pages-panel" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>svg><span>页面</span></a>a>
-      <a href="#export-panel" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>svg><span>导出</span></a>a>
-      <button id="generate" class="tab-cta" disabled>生成 PDF 并预览</button>button>
-  </nav>nav>
+    <a href="#top" class="tab active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4v-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>首页</span></a>
+    <a href="#pages-panel" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>页面</span></a>
+    <a href="#export-panel" class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>导出</span></a>
+    <button id="generate" class="tab-cta" disabled>生成 PDF 并预览</button>
+  </nav>
 </div>
 
 <dialog id="crop-dialog" aria-labelledby="crop-title">
-  <div class="dialog-head"><div><h2 id="crop-title">调整裁边</h2>h2><p>拖动圆点对准纸张四角。也可按 1–4 选角，再按方向键微调。</p></div><button id="cancel-crop" class="btn-icon" aria-label="关闭">关闭</button>button></div>
-  <div class="crop-stage"><canvas id="crop-canvas" tabindex="0" aria-label="材料四角裁边编辑器"></canvas>canvas></div>
-  <div class="dialog-actions"><button id="reset-crop" class="btn">恢复整张</button>button><button id="auto-crop" class="btn">自动找边</button>button><button id="apply-crop" class="btn btn-primary">应用</button>button></div>
-</dialog>dialog>
+  <div class="dialog-head"><div><h2 id="crop-title">调整裁边</h2><p>拖动圆点对准纸张四角。也可按 1–4 选角，再按方向键微调。</p></div><button id="cancel-crop" class="btn-icon" aria-label="关闭">关闭</button></div>
+  <div class="crop-stage"><canvas id="crop-canvas" tabindex="0" aria-label="材料四角裁边编辑器"></canvas></div>
+  <div class="dialog-actions"><button id="reset-crop" class="btn">恢复整张</button><button id="auto-crop" class="btn">自动找边</button><button id="apply-crop" class="btn btn-primary">应用</button></div>
+</dialog>
 <dialog id="camera-dialog" aria-labelledby="camera-title">
-  <div class="dialog-head"><div><h2 id="camera-title">拍照扫描</h2>h2><p id="camera-meta">将纸张四角对准取景框内。</p></div><button id="close-camera" class="btn-icon" aria-label="关闭">完成</button>button></div>
-  <div class="preview-stage"><video id="camera-video" autoplay playsinline muted></video>video></div>
-  <div class="dialog-actions"><button id="take-photo" class="btn btn-primary" disabled>拍一页</button>button></div>
-</dialog>dialog>
+  <div class="dialog-head"><div><h2 id="camera-title">拍照扫描</h2><p id="camera-meta">将纸张四角对准取景框内。</p></div><button id="close-camera" class="btn-icon" aria-label="关闭">完成</button></div>
+  <div class="preview-stage"><video id="camera-video" autoplay playsinline muted></video></div>
+  <div class="dialog-actions"><button id="take-photo" class="btn btn-primary" disabled>拍一页</button></div>
+</dialog>
 <dialog id="preview-dialog" aria-labelledby="preview-title">
-  <div class="dialog-head"><div><h2 id="preview-title">导出预览</h2>h2><p id="preview-meta"></p></div><button id="close-preview" class="btn-icon" aria-label="关闭">关闭</button>button></div>
+  <div class="dialog-head"><div><h2 id="preview-title">导出预览</h2><p id="preview-meta"></p></div><button id="close-preview" class="btn-icon" aria-label="关闭">关闭</button></div>
   <div id="pdf-preview-stage" class="preview-stage"><img id="preview-image" alt="压缩后的 PDF 页面"></div>
-  <div class="dialog-actions preview-actions"><button id="prev" class="btn">上一页</button>button><button id="next" class="btn">下一页</button>button><button id="preview-save" class="btn btn-primary">保存 PDF</button>button></div>
-</dialog>dialog>
+  <div class="dialog-actions preview-actions"><button id="prev" class="btn">上一页</button><button id="next" class="btn">下一页</button><button id="preview-save" class="btn btn-primary">保存 PDF</button></div>
+</dialog>
 <noscript>请启用 JavaScript 后使用材料扫描器。</noscript>
 <script src="scan.js" defer></script>
 <script src="app.js" defer></script>
 <script src="install.js" defer></script>
-</body>body>
-</html>html>
-</noscript></p></span></span></strong></b></b></i></div></div></p></p></span></span>
-                                                              </defs></strong></i></i></p></h1>
-  </main></title>
-  </head>
+</body>
+</html>
