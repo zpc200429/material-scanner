@@ -1,0 +1,265 @@
+/* =====================================================================
+   材料扫描器 · 轻量动效与交互层
+   只做视觉增强，不改变任何业务功能；手机端保留轻量反馈，桌面端更丰富。
+   ===================================================================== */
+
+/* ---------- 通用交互反馈 ---------- */
+.fx-ripple-target { position: relative; overflow: hidden; }
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: scale(0);
+  background: rgba(255, 255, 255, .55);
+  animation: fxRipple .6s ease-out forwards;
+  z-index: 4;
+}
+.quick .fx-ripple,
+.rail-card .fx-ripple,
+.hero-cta .fx-ripple { background: rgba(78, 110, 242, .2); }
+@keyframes fxRipple {
+  to { transform: scale(2.8); opacity: 0; }
+}
+
+.fx-ready .quick,
+.fx-ready .rail-card,
+.fx-ready .hero-cta,
+.fx-ready .mobile-btn,
+.fx-ready .btn-primary,
+.fx-ready .icon-btn {
+  transition: transform .25s cubic-bezier(.2, .8, .25, 1), box-shadow .25s ease, background .2s ease;
+}
+.fx-ready .quick:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(77, 122, 200, .18); }
+.fx-ready .quick:active { transform: scale(.95); }
+.fx-ready .rail-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(77, 122, 200, .15); }
+.fx-ready .rail-card:active { transform: scale(.97); }
+.fx-ready .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(30, 80, 180, .28); }
+.fx-ready .hero-cta:active { transform: scale(.97); }
+.fx-ready .mobile-btn:hover { transform: translateY(-2px); }
+.fx-ready .icon-btn:hover { transform: rotate(-10deg); }
+
+.q-icon { transition: transform .3s cubic-bezier(.2, .8, .25, 1); }
+.fx-ready .quick:hover .q-icon { transform: translateY(-3px) rotate(-5deg); }
+.rail-go { transition: transform .25s ease, background .2s ease; }
+.fx-ready .rail-card:hover .rail-go { transform: translateX(4px); background: #dfe7ff; }
+
+/* 标签扫光 */
+.tag-local, .tag-safe, .hero-badge { position: relative; overflow: hidden; }
+.tag-local::after, .tag-safe::after, .hero-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 15%, rgba(255, 255, 255, .55) 50%, transparent 85%);
+  transform: translateX(-120%);
+  animation: fxShine 4.8s ease-in-out infinite;
+}
+.tag-safe::after { animation-delay: 1.4s; }
+.hero-badge::after { animation-duration: 5.6s; }
+@keyframes fxShine {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* 状态数字 / 提示消息弹一下 */
+#hero-count.fx-pop, #count.fx-pop, #status.fx-pop, .result.fx-pop { animation: fxPop .45s cubic-bezier(.2, .9, .3, 1.3); }
+@keyframes fxPop {
+  0% { transform: scale(.86); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* 滚动淡入：JS 加 fx-ready 后才隐藏，脚本失效时内容仍然可见 */
+.fx-ready .fx-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.2, .8, .25, 1);
+  transition-delay: var(--fx-delay, 0ms);
+}
+.fx-ready .fx-reveal.in-view { opacity: 1; transform: none; }
+
+/* 区块标题小竖条呼吸光 */
+.section-head h2::before { animation: fxBarGlow 2.8s ease-in-out infinite; }
+@keyframes fxBarGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(78, 110, 242, .35); }
+  50% { box-shadow: 0 0 0 5px rgba(78, 110, 242, 0); }
+}
+
+/* 文件行入场 */
+.page-row { animation: fxRowIn .42s cubic-bezier(.2, .8, .25, 1) both; }
+.page-row:nth-child(2) { animation-delay: .04s; }
+.page-row:nth-child(3) { animation-delay: .08s; }
+.page-row:nth-child(4) { animation-delay: .12s; }
+.page-row:nth-child(n+5) { animation-delay: .16s; }
+@keyframes fxRowIn {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 拖入文件时的强化反馈 */
+.drop.over { transform: scale(1.006); box-shadow: 0 0 0 4px rgba(78, 110, 242, .12), 0 12px 30px rgba(78, 110, 242, .14); }
+.drop.over .paper-stack { animation: fxPaperBounce .6s ease-in-out infinite alternate; }
+@keyframes fxPaperBounce {
+  from { transform: translateY(0) rotate(-2deg); }
+  to { transform: translateY(-6px) rotate(2deg); }
+}
+
+/* 侧栏状态点呼吸 */
+.side-status i { animation: fxPulseDot 2.4s ease-in-out infinite; }
+@keyframes fxPulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px #e6f9ed; }
+  50% { box-shadow: 0 0 0 6px rgba(0, 200, 83, .12); }
+}
+
+/* ---------- 主视觉：光晕、扫描光束、星尘 ---------- */
+.hero-card { position: relative; overflow: hidden; isolation: isolate; }
+.hero-card > * { position: relative; z-index: 1; }
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, .26), transparent 46%);
+  transition: background .2s ease-out;
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  width: 38%;
+  left: -50%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .09), transparent);
+  transform: skewX(-18deg);
+  animation: fxAmbientSweep 9s ease-in-out infinite;
+}
+@keyframes fxAmbientSweep {
+  0%, 65% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  75% { opacity: 1; }
+  100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
+}
+.hero-art { transform: translate(var(--fx-tx, 0px), var(--fx-ty, 0px)); transition: transform .25s ease-out; }
+
+.fx-beam {
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: -120px;
+  width: 90px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), rgba(180, 220, 255, .5), transparent);
+  filter: blur(1px);
+  transform: skewX(-14deg);
+  animation: fxBeam .85s ease-out forwards;
+}
+@keyframes fxBeam {
+  0% { transform: translateX(0) skewX(-14deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(calc(100vw + 240px)) skewX(-14deg); opacity: 0; }
+}
+.fx-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, .75);
+  animation: fxSpark 1.5s ease-out forwards;
+}
+.fx-spark::before, .fx-spark::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, .9);
+  border-radius: 2px;
+}
+.fx-spark::before { width: 2px; height: 13px; left: 2.5px; top: -3px; }
+.fx-spark::after { width: 13px; height: 2px; left: -3px; top: 2.5px; }
+@keyframes fxSpark {
+  0% { transform: scale(.2) rotate(0deg); opacity: 0; }
+  25% { transform: scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: scale(.3) translateY(-26px) rotate(135deg); opacity: 0; }
+}
+
+/* =====================================================================
+   桌面端增强（≥900px）：百度网盘式布局专用
+   ===================================================================== */
+@media (min-width: 900px) {
+  .hero-card {
+    background-size: 180% 180%;
+    animation: fxHeroGradient 14s ease-in-out infinite alternate;
+  }
+  @keyframes fxHeroGradient {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+  }
+  .hero-card::before { background: radial-gradient(circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(255, 255, 255, .3), transparent 48%); }
+  .hero-badge::after { animation-duration: 4.2s; }
+
+  .side-link { position: relative; overflow: hidden; }
+  .side-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--bd-blue, #4e6ef2);
+    transform: translateX(-4px);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .side-link.active::before { transform: translateX(0); opacity: 1; }
+  .side-link.active { animation: fxNavIn .35s ease; }
+  @keyframes fxNavIn {
+    from { padding-left: 16px; }
+    to { padding-left: 12px; }
+  }
+
+  .quick-grid { animation: fxToolbarIn .55s ease .1s both; }
+  @keyframes fxToolbarIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .list-card { transition: box-shadow .25s ease, border-color .25s ease; }
+  .list-card:focus-within, .list-card:hover { box-shadow: 0 8px 24px rgba(31, 35, 41, .06); border-color: #d6def5; }
+
+  .page-controls button { transition: transform .18s ease, background .18s ease, border-color .18s ease; }
+  .page-controls button:hover:not(:disabled) { transform: translateY(-1px); }
+
+  .form-card .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(78, 110, 242, .28); }
+}
+
+/* 手机端不加载星尘与视差，避免性能负担 */
+@media (max-width: 899px) {
+  .fx-spark { display: none; }
+  .fx-beam { width: 60px; opacity: .7; }
+  .hero-card::after { width: 34%; opacity: .65; animation-duration: 12s; }
+}
+
+/* 尊重系统「减少动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  .fx-ready .fx-reveal,
+  .fx-ready .fx-reveal.in-view { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .fx-ready .quick,
+  .fx-ready .rail-card,
+  .fx-ready .hero-cta,
+  .fx-ready .mobile-btn,
+  .fx-ready .btn-primary,
+  .fx-ready .icon-btn,
+  .q-icon, .rail-go, .hero-art, .list-card, .page-controls button { transition: none !important; }
+  .fx-ready .quick:hover, .fx-ready .rail-card:hover, .fx-ready .hero-cta:hover,
+  .fx-ready .mobile-btn:hover, .fx-ready .icon-btn:hover { transform: none !important; }
+  .fx-beam, .fx-spark, .fx-ripple, .fx-ambient,
+  .hero-card::after, .hero-badge::after, .tag-local::after, .tag-safe::after,
+  .section-head h2::before, .page-row, .drop.over .paper-stack, .side-status i,
+  .hero-art svg, .quick-grid, .side-link.active, .hero-card { animation: none !important; }
+  .fx-beam, .fx-spark, .fx-ripple { display: none !important; }
+}
